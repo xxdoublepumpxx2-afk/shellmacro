@@ -1,0 +1,32 @@
+name: Build ShellMacro.exe
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          pip install pyinstaller pyautogui opencv-python numpy keyboard Pillow
+
+      - name: Build exe
+        run: |
+          pyinstaller --onefile --noconsole --name ShellMacro shell_macro.py
+
+      - name: Upload exe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ShellMacro
+          path: dist/ShellMacro.exe
